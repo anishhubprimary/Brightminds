@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightMinds — Premium Tuition Centre Singapore</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --white: #FFFFFF;
+    --off-white: #F7F7F5;
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --grey: #6B6B6B;
+    --light-grey: #E8E8E5;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 6%;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    border: 1px solid var(--gold) !important;
+    color: var(--gold) !important;
+    padding: 0.5rem 1.4rem;
+    border-radius: 2px;
+    transition: all 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 6%;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 30%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-eyebrow span {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .eyebrow-line {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    max-width: 800px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.45);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.9rem 2.2rem;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-ghost {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--white); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 4rem;
+    right: 6%;
+    display: flex;
+    gap: 3rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .hero-stat {}
+
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--white);
+    display: block;
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  .hero-divider {
+    width: 1px;
+    background: var(--border);
+    align-self: stretch;
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+    overflow: hidden;
+    background: rgba(201,168,76,0.03);
+  }
+
+  .marquee {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee span {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    flex-shrink: 0;
+  }
+
+  .marquee span.dot { color: var(--gold); }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* PROGRAMMES */
+  .programmes {
+    padding: 8rem 6%;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-eyebrow span {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .section-eyebrow-line {
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+  }
+
+  .section-header h2 em { font-style: italic; color: var(--gold); }
+
+  .section-link {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding-bottom: 2px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-link:hover { color: var(--gold); border-color: var(--gold); }
+
+  .prog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .prog-card {
+    background: var(--black);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .prog-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .prog-card:hover { background: rgba(255,255,255,0.02); }
+  .prog-card:hover::before { transform: scaleX(1); }
+
+  .prog-level {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .prog-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .prog-card p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  .prog-subjects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .subject-tag {
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.5);
+    font-size: 0.7rem;
+    padding: 0.3rem 0.7rem;
+    letter-spacing: 0.06em;
+    border-radius: 1px;
+  }
+
+  .prog-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+  }
+
+  .prog-price span {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    font-weight: 300;
+  }
+
+  /* WHY */
+  .why {
+    padding: 8rem 6%;
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .why-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .why-left h2 em { font-style: italic; color: var(--gold); }
+
+  .why-left p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.9;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+
+  .why-points {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .why-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .why-point:first-child { border-top: 1px solid var(--border); }
+
+  .point-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    opacity: 0.6;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .point-content h4 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+  }
+
+  .point-content p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* Results visual */
+  .results-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2.5rem;
+  }
+
+  .results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .results-header h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+  }
+
+  .results-badge {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 0.7rem;
+    padding: 0.3rem 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .result-row:last-child { border-bottom: none; }
+
+  .result-subject { font-size: 0.82rem; color: rgba(255,255,255,0.5); }
+
+  .result-bar-wrap {
+    flex: 1;
+    margin: 0 1.5rem;
+    height: 2px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .result-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+  }
+
+  .result-pct {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    min-width: 45px;
+    text-align: right;
+  }
+
+  .results-footer {
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.2);
+    text-align: center;
+    letter-spacing: 0.06em;
+  }
+
+  /* TUTORS */
+  .tutors {
+    padding: 8rem 6%;
+  }
+
+  .tutor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  .tutor-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 2px;
+    transition: border-color 0.2s;
+  }
+
+  .tutor-card:hover { border-color: rgba(201,168,76,0.3); }
+
+  .tutor-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .tutor-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+
+  .tutor-role {
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .tutor-card p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .tutor-uni {
+    display: inline-block;
+    border: 1px solid var(--border);
+    color: rgba(255,255,255,0.3);
+    font-size: 0.68rem;
+    padding: 0.25rem 0.7rem;
+    margin-top: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 8rem 6%;
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid var(--border);
+  }
+
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  .review-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    color: var(--gold);
+    opacity: 0.2;
+    line-height: 1;
+    margin-bottom: -0.5rem;
+    display: block;
+  }
+
+  .review-text {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 300;
+  }
+
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .reviewer-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .reviewer-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .reviewer-sub {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.3);
+    margin-top: 0.1rem;
+  }
+
+  /* CTA */
+  .cta {
+    padding: 8rem 6%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta h2 em { font-style: italic; color: var(--gold); }
+
+  .cta p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.4);
+    max-width: 450px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .cta-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.5);
+    padding: 0.9rem 2.2rem;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--white); color: var(--white); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-logo span { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.06em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.25);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .why-grid, .prog-grid, .tutor-grid, .review-grid { grid-template-columns: 1fr; }
+    .hero-stats { position: static; margin-top: 3rem; flex-wrap: wrap; gap: 2rem; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    nav .nav-links { display: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Bright<span>Minds</span></a>
+  <ul class="nav-links">
+    <li><a href="#programmes">Programmes</a></li>
+    <li><a href="#tutors">Our Tutors</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#contact" class="nav-cta">Book a Trial</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <div class="eyebrow-line"></div>
+    <span>Singapore's Premium Tuition Centre</span>
+  </div>
+  <h1>Where <em>exceptional</em><br>students are<br>made.</h1>
+  <p class="hero-sub">Small classes. Expert tutors. Proven results. We prepare students from Primary to JC for the exams that matter.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-gold">Book a Free Trial</a>
+    <a href="#programmes" class="btn-ghost">View Programmes →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">94%</span>
+      <span class="hero-stat-label">A/B Grade Rate</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">8</span>
+      <span class="hero-stat-label">Years Running</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">500+</span>
+      <span class="hero-stat-label">Students Taught</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>Primary School</span><span class="dot">✦</span>
+    <span>Secondary School</span><span class="dot">✦</span>
+    <span>O-Level Prep</span><span class="dot">✦</span>
+    <span>A-Level Prep</span><span class="dot">✦</span>
+    <span>PSLE Preparation</span><span class="dot">✦</span>
+    <span>IP Programme</span><span class="dot">✦</span>
+    <span>Mathematics</span><span class="dot">✦</span>
+    <span>English</span><span class="dot">✦</span>
+    <span>Sciences</span><span class="dot">✦</span>
+    <span>Primary School</span><span class="dot">✦</span>
+    <span>Secondary School</span><span class="dot">✦</span>
+    <span>O-Level Prep</span><span class="dot">✦</span>
+    <span>A-Level Prep</span><span class="dot">✦</span>
+    <span>PSLE Preparation</span><span class="dot">✦</span>
+    <span>IP Programme</span><span class="dot">✦</span>
+    <span>Mathematics</span><span class="dot">✦</span>
+    <span>English</span><span class="dot">✦</span>
+    <span>Sciences</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- PROGRAMMES -->
+<section class="programmes" id="programmes">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span>What We Offer</span>
+      </div>
+      <h2>Our <em>Programmes</em></h2>
+    </div>
+    <a href="#contact" class="section-link">Enquire Now →</a>
+  </div>
+
+  <div class="prog-grid">
+    <div class="prog-card">
+      <div class="prog-level">Primary · P1 – P6</div>
+      <h3>Foundation Programme</h3>
+      <p>Build strong fundamentals early. We focus on comprehension, problem-solving, and exam technique before bad habits form.</p>
+      <div class="prog-subjects">
+        <span class="subject-tag">English</span>
+        <span class="subject-tag">Mathematics</span>
+        <span class="subject-tag">Science</span>
+        <span class="subject-tag">PSLE Prep</span>
+      </div>
+      <div class="prog-price">$280 <span>/ month · 4 sessions</span></div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-level">Secondary · Sec 1 – 4</div>
+      <h3>O-Level Track</h3>
+      <p>Structured curriculum aligned to MOE syllabus. Past paper practice and detailed marking review every session.</p>
+      <div class="prog-subjects">
+        <span class="subject-tag">E. Maths</span>
+        <span class="subject-tag">A. Maths</span>
+        <span class="subject-tag">Physics</span>
+        <span class="subject-tag">Chemistry</span>
+        <span class="subject-tag">English</span>
+      </div>
+      <div class="prog-price">$320 <span>/ month · 4 sessions</span></div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-level">JC · J1 – J2</div>
+      <h3>A-Level Intensive</h3>
+      <p>High-intensity sessions for H1 and H2 subjects. Focus on conceptual clarity and time-pressured exam execution.</p>
+      <div class="prog-subjects">
+        <span class="subject-tag">H2 Maths</span>
+        <span class="subject-tag">H2 Physics</span>
+        <span class="subject-tag">H2 Chemistry</span>
+        <span class="subject-tag">H1 GP</span>
+      </div>
+      <div class="prog-price">$380 <span>/ month · 4 sessions</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="results">
+  <div class="why-grid">
+    <div class="why-left">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span>Why BrightMinds</span>
+      </div>
+      <h2>We do things <em>differently</em></h2>
+      <p>Most tuition centres pack 20 students into a room and call it teaching. We cap every class at 6, so every student gets seen.</p>
+      <div class="why-points">
+        <div class="why-point">
+          <span class="point-num">01</span>
+          <div class="point-content">
+            <h4>Maximum 6 students per class</h4>
+            <p>Your child isn't lost in a crowd. Tutors know every student's weak points by name.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <span class="point-num">02</span>
+          <div class="point-content">
+            <h4>All tutors are MOE-trained or degree holders</h4>
+            <p>No undergrads. Every tutor has at least 3 years of teaching experience.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <span class="point-num">03</span>
+          <div class="point-content">
+            <h4>Monthly progress reports sent to parents</h4>
+            <p>You'll know exactly what's improving and what still needs work. No surprises at exam time.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <span class="point-num">04</span>
+          <div class="point-content">
+            <h4>Free makeup classes if your child misses a session</h4>
+            <p>Life happens. We don't charge you for sessions your child can't attend.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-card">
+      <div class="results-header">
+        <h3>2024 O-Level Results</h3>
+        <span class="results-badge">Verified</span>
+      </div>
+      <div class="result-row">
+        <span class="result-subject">E. Mathematics</span>
+        <div class="result-bar-wrap"><div class="result-bar" style="width:97%"></div></div>
+        <span class="result-pct">97%</span>
+      </div>
+      <div class="result-row">
+        <span class="result-subject">Additional Maths</span>
+        <div class="result-bar-wrap"><div class="result-bar" style="width:91%"></div></div>
+        <span class="result-pct">91%</span>
+      </div>
+      <div class="result-row">
+        <span class="result-subject">Physics</span>
+        <div class="result-bar-wrap"><div class="result-bar" style="width:89%"></div></div>
+        <span class="result-pct">89%</span>
+      </div>
+      <div class="result-row">
+        <span class="result-subject">Chemistry</span>
+        <div class="result-bar-wrap"><div class="result-bar" style="width:93%"></div></div>
+        <span class="result-pct">93%</span>
+      </div>
+      <div class="result-row">
+        <span class="result-subject">English Language</span>
+        <div class="result-bar-wrap"><div class="result-bar" style="width:88%"></div></div>
+        <span class="result-pct">88%</span>
+      </div>
+      <p class="results-footer">% of students achieving A1 or A2 · 2024 cohort</p>
+    </div>
+  </div>
+</section>
+
+<!-- TUTORS -->
+<section class="tutors" id="tutors">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span>The Team</span>
+      </div>
+      <h2>Meet your <em>tutors</em></h2>
+    </div>
+  </div>
+
+  <div class="tutor-grid">
+    <div class="tutor-card">
+      <div class="tutor-avatar" style="background:rgba(201,168,76,0.1);">👨‍🏫</div>
+      <h3>Mr. Daniel Tan</h3>
+      <div class="tutor-role">Mathematics · 9 Years</div>
+      <p>Former MOE teacher, A-Level H2 Mathematics specialist. His students averaged a B3 improvement within one semester.</p>
+      <span class="tutor-uni">NUS Mathematics</span>
+    </div>
+    <div class="tutor-card">
+      <div class="tutor-avatar" style="background:rgba(100,149,237,0.1);">👩‍🔬</div>
+      <h3>Ms. Priya Menon</h3>
+      <div class="tutor-role">Sciences · 7 Years</div>
+      <p>Double degree in Chemistry and Education. Specialises in making O and A-Level sciences approachable and systematic.</p>
+      <span class="tutor-uni">NTU Chemistry & Education</span>
+    </div>
+    <div class="tutor-card">
+      <div class="tutor-avatar" style="background:rgba(144,238,144,0.1);">👨‍💼</div>
+      <h3>Mr. Kevin Lim</h3>
+      <div class="tutor-role">English & GP · 6 Years</div>
+      <p>Published writer and former Straits Times contributor. Turns students who "hate writing" into confident essay writers.</p>
+      <span class="tutor-uni">NUS English Literature</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span>Parent Reviews</span>
+      </div>
+      <h2>What families <em>say</em></h2>
+    </div>
+  </div>
+
+  <div class="review-grid">
+    <div class="review-card">
+      <span class="quote-mark">"</span>
+      <p class="review-text">My son went from a D7 to an A2 in E. Maths within 6 months. Mr. Daniel has a way of explaining things that actually sticks. Worth every cent.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:rgba(201,168,76,0.1);">👩</div>
+        <div>
+          <div class="reviewer-name">Mrs. Lena Chia</div>
+          <div class="reviewer-sub">Parent of Sec 4 student · Bishan</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <span class="quote-mark">"</span>
+      <p class="review-text">Unlike other centres, they actually tell you what your child is struggling with. The monthly reports are detailed and honest. That transparency alone sets them apart.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:rgba(100,149,237,0.1);">👨</div>
+        <div>
+          <div class="reviewer-name">Mr. Rajan Pillai</div>
+          <div class="reviewer-sub">Parent of J2 student · Tampines</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <span class="quote-mark">"</span>
+      <p class="review-text">My daughter used to dread Chemistry. Now she's the one asking to go for extra practice. Ms. Priya made it click for her in a way school never did.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:rgba(144,238,144,0.1);">👩</div>
+        <div>
+          <div class="reviewer-name">Mrs. Hui Ling Ng</div>
+          <div class="reviewer-sub">Parent of Sec 3 student · Jurong</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <h2>Ready to see the<br><em>difference?</em></h2>
+  <p>Book a free trial class — no commitment. See how we work before you decide.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/6598765432" class="btn-gold">💬 Book via WhatsApp</a>
+    <a href="mailto:hello@brightminds.sg" class="btn-outline">Email Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Bright<span>Minds</span></div>
+  <p class="footer-copy">© 2025 BrightMinds Tuition Centre · Bishan, Singapore</p>
+  <ul class="footer-links">
+    <li><a href="#programmes">Programmes</a></li>
+    <li><a href="#tutors">Tutors</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+</body>
+</html>
